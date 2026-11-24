@@ -1,0 +1,441 @@
+{
+  "checkedAt": "2026-11-20",
+  "groups": [
+    {
+      "id": "gn-14900kf-250-25dba",
+      "title": "风冷 vs 水冷 · 25 dB(A) 同噪",
+      "author": "GamersNexus",
+      "cpuId": "14900kf",
+      "cpu": "Core i9-14900KF",
+      "socket": "LGA1700",
+      "powerW": 250,
+      "fanMode": "noise-normalized",
+      "noiseDbA": 25,
+      "ambientC": null,
+      "metric": "delta-pcore",
+      "unit": "℃ 温差",
+      "sourceUrl": "https://gamersnexus.net/coolers/noctua-nh-d15-g2-review-benchmarks-hbc-lbc-comparison-best-cpu-coolers#250w-intel-comparative-thermals-noise-normalized",
+      "sourceLabel": "Intel 250W 同噪横向对比章节",
+      "publishedAt": "2024-07-17",
+      "timestamp": null,
+      "conditions": "半消声室，1 米距离；P 核温度相对室温的温差。HBC 与标准版分开记录。",
+      "limitations": "这是同条件的相对比较，不是整机温度预测；原文未列完整 BIOS、机箱与室温值。",
+      "results": [
+        {
+          "coolerId": "lf3360",
+          "name": "ARCTIC Liquid Freezer III 360",
+          "type": "aio",
+          "value": 48.1,
+          "rpm": null
+        },
+        {
+          "coolerId": "d15g2hbc",
+          "name": "Noctua NH-D15 G2 HBC",
+          "type": "air",
+          "value": 57.8,
+          "rpm": null
+        }
+      ]
+    },
+    {
+      "id": "gn-9800x3d-157-25dba",
+      "title": "风冷 vs 水冷 · 25 dB(A) 同噪",
+      "author": "GamersNexus",
+      "cpuId": "9800x3d",
+      "cpu": "AMD Ryzen 7 9800X3D",
+      "socket": "AM5",
+      "powerW": 157,
+      "fanMode": "noise-normalized",
+      "noiseDbA": 25,
+      "ambientC": 21,
+      "metric": "delta-tdie",
+      "unit": "℃ 温差",
+      "sourceUrl": "https://gamersnexus.net/megacharts/cpu-coolers#9800x3d-cpu-cooler-benchmarks",
+      "sourceLabel": "GN Mega Charts · 9800X3D 157W 25 dB(A) 同噪图表",
+      "publishedAt": "2026-08-04",
+      "timestamp": null,
+      "conditions": "MSI X670E ACE，固定 5.3 GHz / 1.255V VDDCR_VDD / 1.205V VSOC，稳态约 157W；半消声室 1 米距离（本底 14–15 dBA），统一 25 dB(A)，室温 21℃，Tdie 相对室温平均温差（多次重装取稳态均值）。",
+      "limitations": "本组为 AM5 定频定压 157W 稳态同噪对比，仅作同组相对参考，不预测默认 PBO 或游戏温度；图中 Peerless Assassin 120（非 SE）与 Frozen Prism 360（非 240）与库内型号版本不同，保持未入库标注，不跨版本套用。",
+      "results": [
+        {
+          "coolerId": null,
+          "name": "Tryx Panorama 360 Updated",
+          "type": "aio",
+          "value": 53.6,
+          "rpm": 1093
+        },
+        {
+          "coolerId": "lf3360",
+          "name": "ARCTIC Liquid Freezer III 360 Black",
+          "type": "aio",
+          "value": 54.7,
+          "rpm": 1420
+        },
+        {
+          "coolerId": "lf3pro360",
+          "name": "ARCTIC Liquid Freezer III Pro 360",
+          "type": "aio",
+          "value": 56.8,
+          "rpm": 1380
+        },
+        {
+          "coolerId": null,
+          "name": "Thermalright Frozen Prism 360 Black（非 240 版）",
+          "type": "aio",
+          "value": 59,
+          "rpm": 1045
+        },
+        {
+          "coolerId": "d15g2lbc",
+          "name": "Noctua NH-D15 G2 LBC",
+          "type": "air",
+          "value": 61,
+          "rpm": 1100
+        },
+        {
+          "coolerId": "darkrockpro5",
+          "name": "be quiet! Dark Rock Pro 5",
+          "type": "air",
+          "value": 62.9,
+          "rpm": 1261
+        },
+        {
+          "coolerId": null,
+          "name": "Thermalright Peerless Assassin 120（非 SE 标准版）",
+          "type": "air",
+          "value": 63.4,
+          "rpm": 1170
+        },
+        {
+          "coolerId": "freezer36black",
+          "name": "ARCTIC Freezer 36 Black",
+          "type": "air",
+          "value": 64.8,
+          "rpm": 1615
+        }
+      ]
+    },
+    {
+      "id": "gn-9950x3d-276-25dba",
+      "title": "双 CCD 高载 · 25 dB(A) 同噪",
+      "author": "GamersNexus",
+      "cpuId": "9950x3d",
+      "cpu": "AMD Ryzen 9 9950X3D",
+      "socket": "AM5",
+      "powerW": 276,
+      "fanMode": "noise-normalized",
+      "noiseDbA": 25,
+      "ambientC": 21,
+      "metric": "delta-tdie",
+      "unit": "℃ 温差",
+      "sourceUrl": "https://gamersnexus.net/megacharts/cpu-coolers#amd-9950x3d-cpu-cooler-benchmarks",
+      "sourceLabel": "GN Mega Charts · 9950X3D 276W 25 dB(A) 同噪图表",
+      "publishedAt": "2026-08-04",
+      "timestamp": null,
+      "conditions": "MSI X670E ACE，固定 5.3 GHz / 1.165V VDDCR_VDD / 1.205V VSOC，稳态约 276W（双 CCD 重载）；半消声室 1 米距离（本底 14–15 dBA），统一 25 dB(A)，室温 21℃，Tdie 相对室温平均温差。",
+      "limitations": "本组为 276W 定频定压重载同噪对比（高于默认 230W PPT），仅作双 CCD 满载下水冷与风冷的同条件参考，不预测用户整机温度。",
+      "results": [
+        {
+          "coolerId": null,
+          "name": "ARCTIC Liquid Freezer II 360",
+          "type": "aio",
+          "value": 60.1,
+          "rpm": 1448
+        },
+        {
+          "coolerId": "lf3360",
+          "name": "ARCTIC Liquid Freezer III 360 Black",
+          "type": "aio",
+          "value": 60.4,
+          "rpm": 1420
+        },
+        {
+          "coolerId": null,
+          "name": "Corsair Nautilus 360 RS ARGB",
+          "type": "aio",
+          "value": 61.4,
+          "rpm": 1085
+        },
+        {
+          "coolerId": null,
+          "name": "Tryx Panorama 360 Updated",
+          "type": "aio",
+          "value": 62.6,
+          "rpm": 1093
+        },
+        {
+          "coolerId": "lf3pro360",
+          "name": "ARCTIC Liquid Freezer III Pro 360",
+          "type": "aio",
+          "value": 66.4,
+          "rpm": 1390
+        },
+        {
+          "coolerId": "d15g2lbc",
+          "name": "Noctua NH-D15 G2 LBC",
+          "type": "air",
+          "value": 69.4,
+          "rpm": 1128
+        }
+      ]
+    },
+    {
+      "id": "51972-single-14900k-240",
+      "title": "单塔风冷 · 原装风扇全速",
+      "author": "51972",
+      "cpuId": "14900k",
+      "cpu": "Core i9-14900K",
+      "socket": "LGA1700",
+      "powerW": 240,
+      "fanMode": "full",
+      "noiseDbA": null,
+      "ambientC": null,
+      "metric": "absolute-chart",
+      "unit": "℃",
+      "sourceUrl": "https://www.bilibili.com/video/BV1yCSPBVEg1/?t=393",
+      "sourceLabel": "2025风冷横评 · 06:33 附近图表",
+      "publishedAt": "2025-11-30",
+      "timestamp": 393,
+      "conditions": "统一硅脂，原装风扇全速；按图表读取，未用商品页宣传解热功耗。",
+      "limitations": "图中温度为绝对读数，平均/峰值口径与室温尚待核对；只在本组内比较，不用于静音排名。",
+      "results": [
+        {
+          "coolerId": "hyper612",
+          "name": "Cooler Master Hyper 612 APEX（双风扇）",
+          "type": "air",
+          "value": 90,
+          "rpm": 2464
+        },
+        {
+          "coolerId": "u12a",
+          "name": "Noctua NH-U12A（双风扇）",
+          "type": "air",
+          "value": 90,
+          "rpm": 2113
+        },
+        {
+          "coolerId": null,
+          "name": "VK R125-L（单风扇）",
+          "type": "air",
+          "value": 91,
+          "rpm": 2197
+        }
+      ]
+    },
+    {
+      "id": "51972-single-265k-250",
+      "title": "单塔风冷 · 原装风扇全速",
+      "author": "51972",
+      "cpuId": "265k",
+      "cpu": "Core Ultra 7 265K",
+      "socket": "LGA1851",
+      "powerW": 250,
+      "fanMode": "full",
+      "noiseDbA": null,
+      "ambientC": null,
+      "metric": "absolute-chart",
+      "unit": "℃",
+      "sourceUrl": "https://www.bilibili.com/video/BV1yCSPBVEg1/?t=700",
+      "sourceLabel": "2025风冷横评 · 11:40 附近图表",
+      "publishedAt": "2025-11-30",
+      "timestamp": 700,
+      "conditions": "统一硅脂，原装风扇全速；保留 CPU 型号，不能外推到同插槽其他 CPU。",
+      "limitations": "环境温度与平均/峰值口径待核对；全速成绩不能当成同噪成绩。",
+      "results": [
+        {
+          "coolerId": "hyper612",
+          "name": "Cooler Master Hyper 612 APEX（双风扇）",
+          "type": "air",
+          "value": 85,
+          "rpm": 2464
+        },
+        {
+          "coolerId": null,
+          "name": "VK R125-L（单风扇）",
+          "type": "air",
+          "value": 91,
+          "rpm": 2197
+        },
+        {
+          "coolerId": "u12a",
+          "name": "Noctua NH-U12A（双风扇）",
+          "type": "air",
+          "value": 91,
+          "rpm": 2112
+        }
+      ]
+    },
+    {
+      "id": "51972-dual-14900k-260",
+      "title": "双塔风冷 · 原装风扇全速",
+      "author": "51972",
+      "cpuId": "14900k",
+      "cpu": "Core i9-14900K",
+      "socket": "LGA1700",
+      "powerW": 260,
+      "fanMode": "full",
+      "noiseDbA": null,
+      "ambientC": null,
+      "metric": "absolute-chart",
+      "unit": "℃",
+      "sourceUrl": "https://www.bilibili.com/video/BV1yCSPBVEg1/?t=1223",
+      "sourceLabel": "2025风冷横评 · 20:23 图表",
+      "publishedAt": "2025-11-30",
+      "timestamp": 1223,
+      "conditions": "双塔组、统一硅脂、全速；与单塔组 240W 的热负载不同。",
+      "limitations": "不能把此表与 240W 单塔表直接按温度混排；室温和测温统计口径待核对。",
+      "results": [
+        {
+          "coolerId": null,
+          "name": "酷里奥 P60T V3 ULTRA",
+          "type": "air",
+          "value": 89,
+          "rpm": 2108
+        },
+        {
+          "coolerId": null,
+          "name": "VK DX140",
+          "type": "air",
+          "value": 91,
+          "rpm": 2214
+        },
+        {
+          "coolerId": "d15g2",
+          "name": "Noctua NH-D15 G2（标准版）",
+          "type": "air",
+          "value": 91,
+          "rpm": 1540
+        }
+      ]
+    },
+    {
+      "id": "51972-aio-270kplus-310-38dba",
+      "title": "360 水冷 · 38.4 dB(A) 同噪",
+      "author": "51972",
+      "cpuId": "270kplus",
+      "cpu": "Core Ultra 7 270K Plus",
+      "socket": "LGA1851",
+      "powerW": 310,
+      "fanMode": "noise-normalized",
+      "noiseDbA": 38.4,
+      "ambientC": 24,
+      "ambientToleranceC": 0.2,
+      "metric": "absolute-chart",
+      "unit": "℃",
+      "sourceUrl": "https://www.bilibili.com/video/BV1C54E6fEPD/?t=375",
+      "sourceLabel": "2026水冷横评 · 06:15 附近同噪图表",
+      "publishedAt": "2026-11-07",
+      "timestamp": 375,
+      "conditions": "单烤 FPU，统一 38.4 dB(A)，室温 24±0.2℃；310W 是评测设定，超过该 CPU 官方默认最大睿频功耗。",
+      "limitations": "平均/峰值温度口径、噪声距离及完整 BIOS 待核对；仅显示本次读数，不保证你的机器能达到相同温度，也不推导产品故障率。",
+      "results": [
+        {
+          "coolerId": "nl-lc136",
+          "name": "Noctua NL-LC1-36",
+          "type": "aio",
+          "value": 94,
+          "rpm": 1754
+        },
+        {
+          "coolerId": null,
+          "name": "银昕 S360 PRO",
+          "type": "aio",
+          "value": 95,
+          "rpm": 1809
+        },
+        {
+          "coolerId": null,
+          "name": "VK MA360",
+          "type": "aio",
+          "value": 98,
+          "rpm": 1826
+        },
+        {
+          "coolerId": null,
+          "name": "酷冷至尊 龙影2代 PRO GOLD",
+          "type": "aio",
+          "value": 98,
+          "rpm": 1829
+        },
+        {
+          "coolerId": null,
+          "name": "超频三 逐浪 DB360",
+          "type": "aio",
+          "value": 100,
+          "rpm": 1785
+        },
+        {
+          "coolerId": null,
+          "name": "MSI MEG CORELIQUID E15 360",
+          "type": "aio",
+          "value": 101,
+          "rpm": 1716
+        },
+        {
+          "coolerId": null,
+          "name": "乔思伯 TX-360",
+          "type": "aio",
+          "value": 103,
+          "rpm": 1617
+        },
+        {
+          "coolerId": null,
+          "name": "钛游 HD360 PRO",
+          "type": "aio",
+          "value": 103,
+          "rpm": 1619
+        },
+        {
+          "coolerId": null,
+          "name": "九州风神 LT360 VISION ARGB",
+          "type": "aio",
+          "value": 103,
+          "rpm": 1944
+        },
+        {
+          "coolerId": null,
+          "name": "be quiet! SILENT LOOP 3",
+          "type": "aio",
+          "value": 105,
+          "rpm": 1820
+        }
+      ]
+    },
+    {
+      "id": "51972-new-single-270kplus-280",
+      "title": "新品单塔 · CQ125 / V8 ACE · 全速",
+      "author": "51972",
+      "cpuId": "270kplus",
+      "cpu": "Core Ultra 7 270K Plus",
+      "socket": "LGA1851",
+      "powerW": 280,
+      "fanMode": "full",
+      "noiseDbA": null,
+      "ambientC": 24,
+      "metric": "absolute-chart",
+      "unit": "℃",
+      "sourceUrl": "https://www.bilibili.com/video/BV1M9KB6GE9D/?t=100",
+      "sourceLabel": "2026单塔风冷新品体验速览 · 01:40 附近",
+      "publishedAt": "2026-07-19",
+      "timestamp": 100,
+      "conditions": "原视频 Intel U7 270K PLUS 全速图表，标注功耗约 280W、室温 24℃（±0.2）。保留实际转速。",
+      "limitations": "280W 高于该 CPU 官方最大睿频功耗 250W，非默认设置。温度平均/峰值、完整 BIOS、硅脂和机箱条件尚未核对；不是同噪比较。仅摘录已核对的两款，不能与 2025 图表直接混排。",
+      "results": [
+        {
+          "coolerId": "v8ace-intel",
+          "name": "Cooler Master V8 ACE 3DHP（Intel 测试）",
+          "type": "air",
+          "value": 92,
+          "rpm": 2553
+        },
+        {
+          "coolerId": "cq125",
+          "name": "VK CQ125（无光单风扇）",
+          "type": "air",
+          "value": 94,
+          "rpm": 2366
+        }
+      ]
+    }
+  ]
+}

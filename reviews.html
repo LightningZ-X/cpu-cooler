@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <script src="js/theme-init.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>评测资料库 · CoolerGuide</title>
+    <meta
+      name="description"
+      content="51972 往期评测视频目录、桌面平台测试条件与实测数据核对进度。保留原始出处，区分已核对结果和待提取资料。"
+    />
+    <link rel="icon" type="image/svg+xml" href="assets/lightning-gold-icon.svg" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/reviews.css" />
+    <link rel="stylesheet" href="css/benchmarks.css" />
+    <link rel="stylesheet" href="css/theme.css" />
+    <script defer src="js/generated/data.js"></script>
+    <script defer src="js/generated/reviews.js"></script>
+  </head>
+  <body>
+    <div class="site-lighting" data-ambient-light aria-hidden="true"></div>
+    <svg
+      width="0"
+      height="0"
+      aria-hidden="true"
+      focusable="false"
+      style="position: absolute"
+    >
+      <defs>
+        <filter id="lightning-gold" color-interpolation-filters="sRGB">
+          <feColorMatrix
+            type="matrix"
+            values=".91 .09 0 0 0 .75 .25 0 0 0 .22 .78 0 0 0 0 0 0 1 0"
+          />
+        </filter>
+        <filter id="lightning-gold-dark" color-interpolation-filters="sRGB">
+          <feColorMatrix
+            type="matrix"
+            values=".5 .5 0 0 0 .376 .624 0 0 0 .055 .945 0 0 0 0 0 0 1 0"
+          />
+        </filter>
+      </defs>
+    </svg>
+    <header class="site-header">
+      <div class="header-inner">
+        <a
+          class="brand"
+          href="index.html"
+          aria-label="CoolerGuide 散热器选择指南"
+        >
+          <span class="lightning-brand" aria-hidden="true"
+            ><img
+              class="lightning-mark"
+              src="assets/lightning-mark.png"
+              alt=""
+            /><span
+              ><img
+                class="lightning-wordmark"
+                src="assets/lightning-wordmark.png"
+                alt=""
+              /></span
+            ></span
+          >
+          <span class="site-identity"
+            >散热器选择指南<small>CoolerGuide · Intel / AMD 桌面平台</small></span
+          >
+        </a>
+        <div class="header-tools">
+          <a href="index.html" class="outline-button">← 返回选型</a
+          ><details class="site-options">
+            <summary class="outline-button">更多</summary>
+            <div class="site-options-panel">
+              <button type="button" id="light-effects" aria-pressed="true">
+                光效<span aria-hidden="true">：开启</span>
+              </button>
+            </div>
+          </details
+          ><button
+            type="button"
+            class="outline-button"
+            id="theme-toggle"
+            aria-label="切换深浅主题"
+          >
+            浅色
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="review-main">
+      <section class="review-intro" data-ambient-light>
+        <h1>散热器评测资料库</h1>
+        <p>
+          51972
+          往期内容索引。保留测试条件与原视频出处，让散热建议逐步建立在可核对的实测之上。
+        </p>
+        <a
+          href="https://space.bilibili.com/64391344"
+          target="_blank"
+          rel="noopener noreferrer"
+          >前往 51972 的 Bilibili 主页 ↗</a
+        >
+      </section>
+      <section
+        id="collection-stats"
+        class="review-stats"
+        aria-label="资料核对进度"
+      ></section>
+      <p class="review-scope" id="collection-scope">正在读取目录…</p>
+      <section class="review-benchmarks" id="new-models">
+        <p class="eyebrow">MORE MODELS</p>
+        <h2>补充型号与独立评测</h2>
+        <p class="field-note">
+          未参加旧横评的型号也可进入选型。近似名称、平台版本和不同风扇不共享成绩；安装参数缺失时保留待确认。
+        </p>
+        <div class="table-scroll" id="new-model-list"></div>
+        <a class="source-link" href="index.html">前往选型页搜索型号 ↗</a>
+      </section>
+      <section class="review-benchmarks" id="verified-tests">
+        <p class="eyebrow">VERIFIED RESULTS</p>
+        <h2>风冷、水冷实测对比</h2>
+        <p class="field-note">
+          同组内比较；原装风扇全速、同噪测试、温差与绝对温度不混排（已收录
+          Intel 与 AMD AM5 同条件实测组，不同平台与不同口径不混排）。
+        </p>
+        <label for="review-benchmark" class="sr-only">选择实测组别</label
+        ><select id="review-benchmark"></select>
+        <div id="review-benchmark-data"></div>
+      </section>
+      <section class="review-benchmarks" id="board-conflicts">
+        <p class="eyebrow">MOTHERBOARD FIT CHECK</p>
+        <h2>主板冲突与安装条件</h2>
+        <p class="field-note">
+          官方逐型号记录，已接入选型页。D4、I、Encore
+          等后缀不能省略，调整安装方向后需重新核对净空。
+        </p>
+        <div class="conflict-controls">
+          <label for="conflict-search" class="sr-only">搜索主板或散热器冲突</label
+          ><input
+            type="search"
+            id="conflict-search"
+            placeholder="搜索主板 / 散热器型号…"
+          /><label for="conflict-platform" class="sr-only">按平台筛选</label
+          ><select id="conflict-platform">
+            <option value="all">全部平台</option>
+            <option value="AM5">AMD AM5</option>
+            <option value="AM4">AMD AM4</option>
+            <option value="Intel">Intel LGA1851 / LGA1700</option>
+          </select><label for="conflict-state" class="sr-only">按兼容结论筛选</label
+          ><select id="conflict-state">
+            <option value="all">全部结论</option>
+            <option value="issues">仅看冲突与须调整</option>
+            <option value="pass">仅看官方确认兼容</option>
+          </select><span
+            class="conflict-count"
+            id="conflict-count"
+            role="status"
+            aria-live="polite"
+          ></span>
+        </div>
+        <div class="table-scroll" id="conflict-list"></div>
+      </section>
+      <section class="review-conditions">
+        <div class="review-heading">
+          <div>
+            <p class="eyebrow">VERIFIED TEST CONDITIONS</p>
+            <h2>已核对的测试条件</h2>
+          </div>
+          <span class="badge neutral">区分读数与章节索引</span>
+        </div>
+        <p>
+          以下来自原始视频章节及图表。功耗是该次测试设定，不是 CPU
+          官方默认值；不同组别不能直接合并排名。
+        </p>
+        <div id="test-groups" class="test-groups"></div>
+      </section>
+      <section class="review-library">
+        <div class="review-heading">
+          <div>
+            <p class="eyebrow">VIDEO LIBRARY</p>
+            <h2>往期评测目录</h2>
+          </div>
+          <span id="video-count"></span>
+        </div>
+        <div class="review-controls">
+          <label for="video-search" class="sr-only">搜索视频标题</label
+          ><input
+            id="video-search"
+            type="search"
+            placeholder="搜索标题、型号或 BV 号…"
+          /><label for="video-category" class="sr-only">视频类别</label
+          ><select id="video-category">
+            <option value="related">散热 / 风扇 / 安装相关</option>
+            <option value="cooling">散热器与水冷</option>
+            <option value="fan">风扇与气流</option>
+            <option value="installation">主板与机箱</option>
+            <option value="all">全部已取得投稿</option></select
+          ><label for="video-year" class="sr-only">视频年份</label
+          ><select id="video-year">
+            <option value="all">全部年份</option>
+          </select>
+        </div>
+        <div id="video-list" class="video-list" aria-live="polite"></div>
+      </section>
+      <section class="review-method">
+        <h2>怎样把评测转为可用数据</h2>
+        <div>
+          <article>
+            <b>01 / 核对原始画面</b>
+            <p>
+              记录具体产品版本、温度 /
+              温差、噪声、时间点和读数方式。简介、标题与评论不能代替测试结果。
+            </p>
+          </article>
+          <article>
+            <b>02 / 保留完整条件</b>
+            <p>
+              区分
+              CPU、功耗、环境温度、机箱、原装或替换风扇、转速与噪声目标。条件未知时不跨期排名。
+            </p>
+          </article>
+          <article>
+            <b>03 / 复核后参与推荐</b>
+            <p>
+              只有核对完成的结果才进入计算；样品老化记录不直接等同于整款产品的故障率。
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+    <footer data-ambient-light>
+      <a class="brand" href="index.html">CoolerGuide</a
+      ><span>原视频与评测内容归作者所有 · 本页提供出处索引与测试条件整理</span>
+    </footer>
+  </body>
+</html>

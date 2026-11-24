@@ -193,7 +193,7 @@ test("分享链接和存储中的异常值会归一化", () => {
       radiatorSize: "0",
       headers: "true",
       board: "custom",
-      boardSocket: "AM5",
+      boardSocket: "TR4",
       budget: 999999,
     },
     db,
@@ -219,7 +219,7 @@ test("目录 ID 唯一，来源完整且规格数值有效", () => {
   for (const c of db.coolers)
     assert.ok(
       c.type === "air"
-        ? c.height > 0
+        ? c.height > 0 || (c.height === null && c.socketEvidence === "review")
         : c.radiatorThickness + c.fanThickness > 0,
     );
 });

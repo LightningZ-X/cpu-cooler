@@ -1,0 +1,403 @@
+{
+  "author": "51972",
+  "checkedAt": "2026-11-14",
+  "measurementCount": 21,
+  "sources": [
+    {
+      "bvid": "BV1C54E6fEPD",
+      "title": "2026水冷横评",
+      "publishedAt": "2026-11-07",
+      "status": "measurements-partial",
+      "category": "cooling",
+      "url": "https://www.bilibili.com/video/BV1C54E6fEPD/",
+      "note": "已直接核对部分 Intel 图表温度与转速。仅代表已录入章节，不代表整期视频及后续更正均已审计。"
+    },
+    {
+      "bvid": "BV1PUgp6NEn7",
+      "title": "2026年主流风冷与水冷之间的性能差距有多大？",
+      "publishedAt": "2026-08-13",
+      "status": "metadata-only",
+      "category": "cooling",
+      "url": "https://www.bilibili.com/video/BV1PUgp6NEn7/",
+      "note": "可作为风冷与水冷同条件对比的优先核对来源，尚未提取数值。"
+    },
+    {
+      "bvid": "BV1yCSPBVEg1",
+      "title": "2025风冷横评",
+      "publishedAt": "2025-11-30",
+      "status": "measurements-partial",
+      "category": "cooling",
+      "url": "https://www.bilibili.com/video/BV1yCSPBVEg1/",
+      "note": "已直接核对部分 Intel 图表温度与转速。仅代表已录入章节，不代表整期视频及后续更正均已审计。"
+    },
+    {
+      "bvid": "BV1FFKZzcEf7",
+      "title": "2025水冷横评",
+      "publishedAt": "2025-06-26",
+      "status": "metadata-only",
+      "category": "cooling",
+      "url": "https://www.bilibili.com/video/BV1FFKZzcEf7/",
+      "note": "本人简介列出 15 款参赛产品，包含散热性能与可靠性测试；不能由参赛名单推导性能排名。"
+    },
+    {
+      "bvid": "BV1Wm411Q7zV",
+      "title": "2023旗舰360水冷横评",
+      "publishedAt": "2024-02-09",
+      "status": "metadata-only",
+      "category": "cooling",
+      "url": "https://www.bilibili.com/video/BV1Wm411Q7zV/",
+      "note": "以原视频标题为准：标题年份为 2023，发布日期为 2024，避免按年份错误归档。"
+    },
+    {
+      "bvid": "BV1sc411m7o7",
+      "title": "2023旗舰单塔风冷横评",
+      "publishedAt": "2023-12-15",
+      "status": "metadata-only",
+      "category": "cooling",
+      "url": "https://www.bilibili.com/video/BV1sc411m7o7/",
+      "note": "本人简介包含 NH-U12A 等参赛型号；参测信息不等于推荐结论。",
+      "coolerIds": ["u12a"]
+    },
+    {
+      "bvid": "BV1tu4y1D7Aq",
+      "title": "2023旗舰风冷横评",
+      "publishedAt": "2023-08-27",
+      "status": "metadata-only",
+      "category": "cooling",
+      "url": "https://www.bilibili.com/video/BV1tu4y1D7Aq/",
+      "note": "历史横评来源；需要区分当时产品版本、平台与扣具。"
+    },
+    {
+      "bvid": "BV1ii421k7sP",
+      "title": "旗舰B760M主板横评",
+      "publishedAt": "2024-05-07",
+      "status": "metadata-only",
+      "category": "installation",
+      "url": "https://www.bilibili.com/video/BV1ii421k7sP/",
+      "note": "简介包含 TUF GAMING B760M-PLUS WIFI II。主板参与横评不能证明其与任意散热器安装兼容。",
+      "boardIds": ["tuf-b760"]
+    },
+    {
+      "bvid": "BV1qu41147Dq",
+      "title": "8款热销H610主板横评",
+      "publishedAt": "2023-05-09",
+      "status": "metadata-only",
+      "category": "installation",
+      "url": "https://www.bilibili.com/video/BV1qu41147Dq/",
+      "note": "主板测试来源索引；需逐章节确认功耗设置及具体安装情况，不直接生成散热器兼容结论。"
+    },
+    {
+      "bvid": "BV1M9KB6GE9D",
+      "title": "2026单塔风冷新品体验速览",
+      "publishedAt": "2026-07-19",
+      "status": "measurements-partial",
+      "category": "cooling",
+      "url": "https://www.bilibili.com/video/BV1M9KB6GE9D/",
+      "note": "已核对 Intel 270K Plus 约 280W 全速图表中的 CQ125、V8 ACE 温度与转速；其他图表和后续更正待核对。"
+    }
+  ],
+  "testGroups": [
+    {
+      "id": "2025-air-single-14900k-240-full",
+      "source": "BV1yCSPBVEg1",
+      "timestamp": 353,
+      "label": "单塔组 · 全速",
+      "cpu": "i9-14900K",
+      "socket": "LGA1700",
+      "powerW": 240,
+      "fanMode": "原装风扇全速",
+      "pasteMode": "统一硅脂",
+      "ambientC": null,
+      "noiseDbA": null,
+      "results": [
+        {
+          "coolerId": "hyper612",
+          "name": "Cooler Master Hyper 612 APEX（双风扇）",
+          "type": "air",
+          "value": 90,
+          "rpm": 2464
+        },
+        {
+          "coolerId": "u12a",
+          "name": "Noctua NH-U12A（双风扇）",
+          "type": "air",
+          "value": 90,
+          "rpm": 2113
+        },
+        {
+          "coolerId": null,
+          "name": "VK R125-L（单风扇）",
+          "type": "air",
+          "value": 91,
+          "rpm": 2197
+        }
+      ]
+    },
+    {
+      "id": "2025-air-single-14900k-240-noise",
+      "source": "BV1yCSPBVEg1",
+      "timestamp": 531,
+      "label": "单塔组 · 统一噪声",
+      "cpu": "i9-14900K",
+      "socket": "LGA1700",
+      "powerW": 240,
+      "fanMode": "统一噪声",
+      "pasteMode": null,
+      "ambientC": null,
+      "noiseDbA": null,
+      "results": []
+    },
+    {
+      "id": "2025-air-single-265k-250",
+      "source": "BV1yCSPBVEg1",
+      "timestamp": 677,
+      "label": "单塔组 · 全速",
+      "cpu": "Core Ultra 7 265K",
+      "socket": "LGA1851",
+      "powerW": 250,
+      "fanMode": "原装风扇全速",
+      "pasteMode": "统一硅脂",
+      "ambientC": null,
+      "noiseDbA": null,
+      "results": [
+        {
+          "coolerId": "hyper612",
+          "name": "Cooler Master Hyper 612 APEX（双风扇）",
+          "type": "air",
+          "value": 85,
+          "rpm": 2464
+        },
+        {
+          "coolerId": null,
+          "name": "VK R125-L（单风扇）",
+          "type": "air",
+          "value": 91,
+          "rpm": 2197
+        },
+        {
+          "coolerId": "u12a",
+          "name": "Noctua NH-U12A（双风扇）",
+          "type": "air",
+          "value": 91,
+          "rpm": 2112
+        }
+      ]
+    },
+    {
+      "id": "2025-air-single-14600kf-185",
+      "source": "BV1yCSPBVEg1",
+      "timestamp": 861,
+      "label": "单塔组 · 全速",
+      "cpu": "i5-14600KF",
+      "socket": "LGA1700",
+      "powerW": 185,
+      "fanMode": "原装风扇全速",
+      "pasteMode": "统一硅脂",
+      "ambientC": null,
+      "noiseDbA": null,
+      "results": []
+    },
+    {
+      "id": "2025-air-dual-14900k-260",
+      "source": "BV1yCSPBVEg1",
+      "timestamp": 1205,
+      "label": "双塔组 · 全速",
+      "cpu": "i9-14900K",
+      "socket": "LGA1700",
+      "powerW": 260,
+      "fanMode": "原装风扇全速",
+      "pasteMode": "统一硅脂",
+      "ambientC": null,
+      "noiseDbA": null,
+      "results": [
+        {
+          "coolerId": null,
+          "name": "酷里奥 P60T V3 ULTRA",
+          "type": "air",
+          "value": 89,
+          "rpm": 2108
+        },
+        {
+          "coolerId": null,
+          "name": "VK DX140",
+          "type": "air",
+          "value": 91,
+          "rpm": 2214
+        },
+        {
+          "coolerId": "d15g2",
+          "name": "Noctua NH-D15 G2（标准版）",
+          "type": "air",
+          "value": 91,
+          "rpm": 1540
+        }
+      ]
+    },
+    {
+      "id": "2025-air-dual-14900k-290",
+      "source": "BV1yCSPBVEg1",
+      "timestamp": 1291,
+      "label": "双塔组 · 解除限制",
+      "cpu": "i9-14900K",
+      "socket": "LGA1700",
+      "powerW": 290,
+      "fanMode": "原装风扇全速",
+      "pasteMode": null,
+      "ambientC": null,
+      "noiseDbA": null,
+      "results": []
+    },
+    {
+      "id": "2025-air-285k-290",
+      "source": "BV1yCSPBVEg1",
+      "timestamp": 1608,
+      "label": "合并测试 · 全速",
+      "cpu": "Core Ultra 9 285K",
+      "socket": "LGA1851",
+      "powerW": 290,
+      "fanMode": "原装风扇全速",
+      "pasteMode": "统一硅脂",
+      "ambientC": null,
+      "noiseDbA": null,
+      "results": []
+    },
+    {
+      "id": "2025-air-265k-280",
+      "source": "BV1yCSPBVEg1",
+      "timestamp": 1645,
+      "label": "合并测试 · 全速",
+      "cpu": "Core Ultra 7 265K",
+      "socket": "LGA1851",
+      "powerW": 280,
+      "fanMode": "原装风扇全速",
+      "pasteMode": "统一硅脂",
+      "ambientC": null,
+      "noiseDbA": null,
+      "results": []
+    },
+    {
+      "id": "2025-air-14600kf-200",
+      "source": "BV1yCSPBVEg1",
+      "timestamp": 1722,
+      "label": "合并测试 · 全速",
+      "cpu": "i5-14600KF",
+      "socket": "LGA1700",
+      "powerW": 200,
+      "fanMode": "原装风扇全速",
+      "pasteMode": "统一硅脂",
+      "ambientC": null,
+      "noiseDbA": null,
+      "results": []
+    },
+    {
+      "id": "51972-aio-270kplus-310-38dba",
+      "source": "BV1C54E6fEPD",
+      "timestamp": 375,
+      "label": "360 水冷 · 38.4 dB(A) 同噪",
+      "cpu": "Core Ultra 7 270K Plus",
+      "socket": "LGA1851",
+      "powerW": 310,
+      "fanMode": "noise-normalized",
+      "pasteMode": null,
+      "ambientC": 24,
+      "noiseDbA": 38.4,
+      "results": [
+        {
+          "coolerId": "nl-lc136",
+          "name": "Noctua NL-LC1-36",
+          "type": "aio",
+          "value": 94,
+          "rpm": 1754
+        },
+        {
+          "coolerId": null,
+          "name": "银昕 S360 PRO",
+          "type": "aio",
+          "value": 95,
+          "rpm": 1809
+        },
+        {
+          "coolerId": null,
+          "name": "VK MA360",
+          "type": "aio",
+          "value": 98,
+          "rpm": 1826
+        },
+        {
+          "coolerId": null,
+          "name": "酷冷至尊 龙影2代 PRO GOLD",
+          "type": "aio",
+          "value": 98,
+          "rpm": 1829
+        },
+        {
+          "coolerId": null,
+          "name": "超频三 逐浪 DB360",
+          "type": "aio",
+          "value": 100,
+          "rpm": 1785
+        },
+        {
+          "coolerId": null,
+          "name": "MSI MEG CORELIQUID E15 360",
+          "type": "aio",
+          "value": 101,
+          "rpm": 1716
+        },
+        {
+          "coolerId": null,
+          "name": "乔思伯 TX-360",
+          "type": "aio",
+          "value": 103,
+          "rpm": 1617
+        },
+        {
+          "coolerId": null,
+          "name": "钛游 HD360 PRO",
+          "type": "aio",
+          "value": 103,
+          "rpm": 1619
+        },
+        {
+          "coolerId": null,
+          "name": "九州风神 LT360 VISION ARGB",
+          "type": "aio",
+          "value": 103,
+          "rpm": 1944
+        },
+        {
+          "coolerId": null,
+          "name": "be quiet! SILENT LOOP 3",
+          "type": "aio",
+          "value": 105,
+          "rpm": 1820
+        }
+      ]
+    },
+    {
+      "label": "2026 新品单塔",
+      "cpu": "Core Ultra 7 270K Plus",
+      "powerW": 280,
+      "fanMode": "原装风扇全速",
+      "pasteMode": "硅脂条件待核对",
+      "source": "BV1M9KB6GE9D",
+      "timestamp": 100,
+      "results": [
+        {
+          "coolerId": "v8ace-intel",
+          "name": "Cooler Master V8 ACE 3DHP（Intel 测试）",
+          "type": "air",
+          "value": 92,
+          "rpm": 2553
+        },
+        {
+          "coolerId": "cq125",
+          "name": "VK CQ125（无光单风扇）",
+          "type": "air",
+          "value": 94,
+          "rpm": 2366
+        }
+      ]
+    }
+  ]
+}

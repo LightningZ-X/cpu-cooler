@@ -1,169 +1,361 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
+    <script src="js/theme-init.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#2563eb" />
+    <meta name="theme-color" content="#0c0d0f" />
     <meta
       name="description"
-      content="为你的 Intel 台式机选择合适的 CPU 散热器。检查插槽、机箱限高、内存净空与水冷安装空间，查看有依据的选购建议。"
+      content="为你的 Intel（12 代以后 LGA1700 / LGA1851）与 AMD（3000 系以后 AM4 / AM5）台式机选择合适的 CPU 散热器。实时检查插槽、机箱限高、内存净空与水冷冷排空间，结合 AMD 积热与 Intel 顶盖锥度弯曲核对高效选型。"
     />
     <title>CoolerGuide · 散热器选择指南</title>
-    <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="assets/lightning-gold-icon.svg"
+    />
     <link rel="stylesheet" href="css/styles.css" />
-    <script type="module" src="js/app.js"></script>
+    <link rel="stylesheet" href="css/benchmarks.css" />
+    <link rel="stylesheet" href="css/theme.css" />
+    <script defer src="js/generated/data.js"></script>
+    <script defer src="js/generated/app.js"></script>
   </head>
   <body>
+    <div class="site-lighting" data-ambient-light aria-hidden="true"></div>
+    <svg
+      width="0"
+      height="0"
+      aria-hidden="true"
+      focusable="false"
+      style="position: absolute"
+    >
+      <defs>
+        <filter id="lightning-gold" color-interpolation-filters="sRGB">
+          <feColorMatrix
+            type="matrix"
+            values=".91 .09 0 0 0 .75 .25 0 0 0 .22 .78 0 0 0 0 0 0 1 0"
+          />
+        </filter>
+        <filter id="lightning-gold-dark" color-interpolation-filters="sRGB">
+          <feColorMatrix
+            type="matrix"
+            values=".5 .5 0 0 0 .376 .624 0 0 0 .055 .945 0 0 0 0 0 0 1 0"
+          />
+        </filter>
+      </defs>
+    </svg>
+    <div
+      class="boot-screen"
+      id="boot-screen"
+      role="dialog"
+      aria-modal="true"
+      aria-label="LIGHTNING 开场动画"
+      hidden
+    >
+      <video
+        id="boot-video"
+        data-video="assets/lightningz-gap-cut-gold-sr-4k.mp4"
+        muted
+        playsinline
+        preload="none"
+        aria-hidden="true"
+      ></video>
+      <button id="skip-intro" type="button">跳过开场 <span>Esc</span></button>
+    </div>
     <a class="skip" href="#configuration">跳到配置选择</a>
     <header class="site-header">
       <div class="header-inner">
-        <a class="brand" href="./"
-          ><img src="assets/logo.svg" width="32" height="32" alt="" /><span
-            >Cooler<span class="brand-light">Guide</span
-            ><small>散热器选择指南</small></span
-          ></a
+        <a
+          class="brand"
+          href="index.html"
+          aria-label="CoolerGuide 散热器选择指南"
         >
-        <nav aria-label="主导航">
-          <a class="nav-active" href="#configuration">散热器推荐</a
-          ><button type="button" id="open-guide">选购指南</button
-          ><button type="button" id="open-sources">
-            数据说明 <span aria-hidden="true">↗</span>
+          <span class="lightning-brand" aria-hidden="true"
+            ><img
+              class="lightning-mark"
+              src="assets/lightning-mark.png"
+              alt=""
+            /><span
+              ><img
+                class="lightning-wordmark"
+                src="assets/lightning-wordmark.png"
+                alt=""
+              /></span
+            ></span
+          >
+          <span class="site-identity"
+            >散热器选择指南<small
+              >CoolerGuide · Intel / AMD 桌面平台</small
+            ></span
+          >
+        </a>
+        <div class="header-tools">
+          <a class="outline-button" href="reviews.html">评测资料库</a>
+          <details class="site-options">
+            <summary class="outline-button">更多</summary>
+            <div class="site-options-panel">
+              <button type="button" id="open-guide">选购指南</button>
+              <button type="button" id="open-sources">数据说明</button>
+              <button type="button" id="replay-intro">重播开场</button>
+              <button type="button" id="light-effects" aria-pressed="true">光效<span aria-hidden="true">：开启</span></button>
+            </div>
+          </details>
+          <button
+            type="button"
+            class="outline-button"
+            id="theme-toggle"
+            aria-label="切换深浅主题"
+          >
+            浅色
           </button>
-        </nav>
-        <span class="platform-pill"><i></i> Intel 桌面平台</span>
+        </div>
       </div>
     </header>
     <main>
-      <section class="hero">
+      <section class="hero" data-ambient-light>
         <div class="hero-copy">
-          <p class="eyebrow"><span></span> FIND YOUR COOLING BALANCE</p>
-          <h1>给你的 CPU，<br />恰到好处的<span>冷静。</span></h1>
-          <p class="hero-description">
-            从硬件兼容到使用需求，帮你找到合适的散热方案。<br />少一点参数纠结，多一点装机把握。
-          </p>
-          <div class="hero-features">
-            <span>✓ 多维兼容检查</span><span>✓ 解释每一个建议</span
-            ><span>✓ 无需注册</span>
-          </div>
+          <h1>为你的配置选好散热</h1>
+          <p class="hero-description">支持 Intel LGA1851 / LGA1700 与 AMD AM5 / AM4。选择处理器，按装机空间筛选散热器。<span class="hero-count" id="catalog-size"></span></p>
         </div>
-        <div class="hero-art" aria-hidden="true">
-          <div class="orbit orbit-one"></div>
-          <div class="orbit orbit-two"></div>
-          <img src="assets/cooler.svg" alt="" /><span
-            class="art-label art-label-top"
-            ><b>°</b> 散热 · 空间 · 平衡</span
-          ><span class="art-label art-label-bottom"><i></i> 为你的配置而选</span
-          ><span class="art-caption">ENGINEERED FOR YOUR BUILD</span>
+      </section>
+      <section class="decision-toolbar" aria-label="选型工具">
+        <div class="mode-switch" role="group" aria-label="配置模式">
+          <button type="button" data-mode="quick" aria-pressed="true">
+            快速选型
+          </button>
+          <button type="button" data-mode="full" aria-pressed="false">
+            完整配置
+          </button>
         </div>
+        <p class="mode-note" id="mode-note"></p>
+        <a class="answer-chip" id="answer-chip" href="#results"
+          ><span>当前配置</span><strong id="answer-value">正在载入</strong
+          ><span aria-hidden="true">↓</span></a
+        >
       </section>
       <section class="workspace" id="configuration" aria-label="配置和推荐">
         <aside class="config-panel">
           <div class="panel-heading">
             <div>
-              <span class="step">01</span>
               <h2>你的装机配置</h2>
             </div>
             <button class="text-button" id="reset" type="button">重置</button>
           </div>
-          <p class="panel-description">补全配置，让推荐更有依据。</p>
           <form id="config-form">
-            <label for="cpu">处理器 <span class="required">*</span></label
-            ><input
+            <label for="cpu">处理器 <span class="required">*</span></label>
+            <input
               id="cpu-search"
               class="search-field"
               type="search"
               aria-label="搜索处理器"
-              placeholder="搜索 CPU 型号…"
-            /><select
+              placeholder="搜 CPU，如 9800X3D、265K、14600K…"
+            />
+            <div id="cpu-quick-hits" class="quick-hits" hidden></div>
+            <select
               id="cpu"
               name="cpu"
               required
               aria-describedby="cpu-meta"
             ></select>
+            <p class="field-note" id="cpu-search-hint">
+              支持空格、连字符及全角输入。
+            </p>
             <p class="field-note" id="cpu-meta"></p>
-            <label for="board">主板</label
-            ><select id="board" name="board"></select>
-            <p class="field-note" id="board-meta"></p>
-            <div id="custom-board-fields" hidden>
-              <label for="board-name">主板型号（可选）</label
-              ><input
-                id="board-name"
-                name="boardName"
-                maxlength="100"
-                placeholder="填写完整型号以便核对"
-              /><label for="board-socket">主板插槽</label
-              ><select id="board-socket" name="boardSocket">
-                <option value="">不确定</option>
-                <option value="LGA1700">LGA1700</option>
-                <option value="LGA1851">LGA1851</option>
-              </select>
-            </div>
-            <div class="section-label">
-              安装空间 <span>不知道可以留空</span>
-            </div>
-            <div class="field-pair">
-              <div>
-                <label for="case-height">机箱风冷限高</label>
-                <div class="unit-input">
-                  <input
-                    id="case-height"
-                    name="caseHeight"
-                    type="number"
-                    min="30"
-                    max="300"
-                    placeholder="例如 170"
-                  /><span>mm</span>
+            <div id="fit-fields">
+              <div class="section-label">
+                安装兼容 <span>按实际配置核对</span>
+              </div>
+              <div class="label-row">
+                <label for="board">主板</label>
+                <label class="inline-check" for="sync-board-socket">
+                  <input type="checkbox" id="sync-board-socket" checked />
+                  仅看同插槽主板
+                </label>
+              </div>
+              <label class="sr-only" for="board-search">搜索主板型号</label>
+              <input
+                id="board-search"
+                type="search"
+                class="search-field"
+                placeholder="搜主板，如 B850、MORTAR、Z890…"
+              />
+              <div id="board-quick-hits" class="quick-hits" hidden></div>
+              <select id="board" name="board"></select>
+              <p class="field-note" id="board-search-hint">
+                按完整型号、后缀和修订号选择。
+              </p>
+              <p class="field-note" id="board-meta"></p>
+              <div id="custom-board-fields" hidden>
+                <label for="board-name">主板型号（可选）</label
+                ><input
+                  id="board-name"
+                  name="boardName"
+                  maxlength="100"
+                  placeholder="填写完整型号以便核对"
+                /><label for="board-socket">主板插槽</label
+                ><select id="board-socket" name="boardSocket">
+                  <option value="">不确定</option>
+                  <option value="LGA1700">Intel LGA1700</option>
+                  <option value="LGA1851">Intel LGA1851</option>
+                  <option value="AM5">AMD AM5</option>
+                  <option value="AM4">AMD AM4</option>
+                </select>
+              </div>
+              <div class="section-label">
+                安装空间 <span>常用尺寸一键填入</span>
+              </div>
+              <label for="case-preset-model">按常见机箱填入（可选）</label>
+              <select id="case-preset-model" name="casePreset"></select>
+              <p class="field-note" id="case-preset-meta" hidden></p>
+              <label for="ram-preset-model">按常见内存填入（可选）</label>
+              <select id="ram-preset-model" name="ramPreset"></select>
+              <p class="field-note" id="ram-preset-meta" hidden></p>
+              <div class="field-pair">
+                <div>
+                  <label for="case-height">机箱风冷限高</label>
+                  <div class="unit-input">
+                    <input
+                      id="case-height"
+                      name="caseHeight"
+                      type="number"
+                      step="any"
+                      min="30"
+                      max="300"
+                      placeholder="例如 170"
+                    /><span>mm</span>
+                  </div>
+                </div>
+                <div>
+                  <label for="ram-height">内存高度</label>
+                  <div class="unit-input">
+                    <input
+                      id="ram-height"
+                      name="ramHeight"
+                      type="number"
+                      step="any"
+                      min="15"
+                      max="100"
+                      placeholder="例如 35"
+                    /><span>mm</span>
+                  </div>
                 </div>
               </div>
-              <div>
-                <label for="ram-height">内存高度</label>
-                <div class="unit-input">
-                  <input
-                    id="ram-height"
-                    name="ramHeight"
-                    type="number"
-                    min="15"
-                    max="100"
-                    placeholder="例如 35"
-                  /><span>mm</span>
+              <div class="preset-group" aria-label="机箱限高快捷预设">
+                <span class="preset-label">机箱预设</span>
+                <div class="preset-pills">
+                  <button
+                    type="button"
+                    data-preset-target="case-height"
+                    data-preset-value="55"
+                  >
+                    55mm 超薄ITX
+                  </button>
+                  <button
+                    type="button"
+                    data-preset-target="case-height"
+                    data-preset-value="72"
+                  >
+                    72mm 紧凑A4
+                  </button>
+                  <button
+                    type="button"
+                    data-preset-target="case-height"
+                    data-preset-value="155"
+                  >
+                    155mm 紧凑MATX
+                  </button>
+                  <button
+                    type="button"
+                    data-preset-target="case-height"
+                    data-preset-value="165"
+                  >
+                    165mm 主流中塔
+                  </button>
+                  <button
+                    type="button"
+                    data-preset-target="case-height"
+                    data-preset-value="180"
+                  >
+                    180mm 宽体塔式
+                  </button>
                 </div>
               </div>
-            </div>
-            <details class="advanced">
-              <summary>水冷安装与确认项 <span>＋</span></summary>
-              <label for="radiator-size">计划安装位置支持的冷排</label
-              ><select id="radiator-size" name="radiatorSize">
-                <option value="">尚未确认</option>
-                <option value="0">不支持水冷</option>
-                <option value="240">240 mm</option>
-                <option value="280">280 mm</option>
-                <option value="360">360 mm</option>
-                <option value="420">420 mm</option></select
-              ><label for="radiator-space">该位置可用总厚度</label>
-              <div class="unit-input">
-                <input
-                  id="radiator-space"
-                  name="radiatorSpace"
-                  type="number"
-                  min="20"
-                  max="150"
-                  placeholder="冷排与风扇总空间"
-                /><span>mm</span>
+              <div class="preset-group" aria-label="内存高度快捷预设">
+                <span class="preset-label">内存预设</span>
+                <div class="preset-pills">
+                  <button
+                    type="button"
+                    data-preset-target="ram-height"
+                    data-preset-value="33"
+                  >
+                    33mm 普条/矮马甲
+                  </button>
+                  <button
+                    type="button"
+                    data-preset-target="ram-height"
+                    data-preset-value="42"
+                  >
+                    42mm 主流马甲
+                  </button>
+                  <button
+                    type="button"
+                    data-preset-target="ram-height"
+                    data-preset-value="48"
+                  >
+                    48mm 高马甲RGB
+                  </button>
+                  <button
+                    type="button"
+                    data-preset-target="ram-height"
+                    data-preset-value="54"
+                  >
+                    54mm 超高灯条
+                  </button>
+                </div>
               </div>
-              <label class="checkbox-label"
-                ><input
-                  type="checkbox"
-                  name="radiatorFit"
-                  id="radiator-fit"
-                />已核对该位置的冷排长宽、主板/显卡干涉和管路空间</label
-              ><label class="checkbox-label"
-                ><input
-                  type="checkbox"
-                  name="headers"
-                  id="headers"
-                />已核对风扇/水泵接口及连接方式</label
-              >
-            </details>
+              <details class="advanced">
+                <summary>水冷安装与确认项 <span>＋</span></summary>
+                <label for="radiator-size">计划安装位置支持的冷排</label
+                ><select id="radiator-size" name="radiatorSize">
+                  <option value="">尚未确认</option>
+                  <option value="0">不支持水冷</option>
+                  <option value="240">240 mm</option>
+                  <option value="280">280 mm</option>
+                  <option value="360">360 mm</option>
+                  <option value="420">420 mm</option></select
+                ><label for="radiator-mount">冷排计划安装位置</label
+                ><select id="radiator-mount" name="radiatorMount">
+                  <option value="">尚未指定安装位置</option>
+                  <option value="top">机箱顶置（留意主板装甲 / 高内存）</option>
+                  <option value="front-side">机箱前置 / 侧置（留意显卡长度 / 管路）</option></select
+                ><label for="radiator-space">该位置可用总厚度</label>
+                <div class="unit-input">
+                  <input
+                    id="radiator-space"
+                    name="radiatorSpace"
+                    type="number"
+                    step="any"
+                    min="20"
+                    max="150"
+                    placeholder="冷排与风扇总空间"
+                  /><span>mm</span>
+                </div>
+                <label class="checkbox-label"
+                  ><input
+                    type="checkbox"
+                    name="radiatorFit"
+                    id="radiator-fit"
+                  />已核对该位置的冷排长宽、主板/显卡干涉和管路空间</label
+                ><label class="checkbox-label"
+                  ><input
+                    type="checkbox"
+                    name="headers"
+                    id="headers"
+                  />已核对风扇/水泵接口及连接方式</label
+                >
+              </details>
+            </div>
             <div class="section-label">使用需求</div>
             <label for="usage">主要用途</label
             ><select id="usage" name="usage">
@@ -171,24 +363,93 @@
               <option value="office">日常办公</option>
               <option value="production">长时间渲染 / 编译</option>
             </select>
-            <label for="power">CPU 功耗设置</label
+            <label for="power">CPU 运行工况</label
             ><select id="power" name="power">
-              <option value="unknown">不确定 / 主板默认</option>
-              <option value="intel">遵循 Intel 功耗上限</option>
+              <option value="unknown">主板默认 / 设置未知</option>
+              <option value="intel">原厂默认功耗限制（含睿频 / PPT）</option>
               <option value="limited">手动限制功耗</option>
-              <option value="unlimited">解除限制 / 超频</option>
+              <option value="unlimited">解除功耗限制 / PBO 放宽</option>
+              <option value="overclock">手动超频</option>
+              <option value="undervolt">降压优化（已验证稳定）</option>
             </select>
+            <p class="field-note">
+              主板默认不一定等于官方默认；解除功耗限制与手动超频分开选择。
+            </p>
             <div id="power-limit-field" hidden>
               <label for="power-limit">实际设置的功耗上限（W）</label
               ><input
                 id="power-limit"
                 name="powerLimit"
                 type="number"
+                step="any"
                 min="35"
                 max="500"
                 placeholder="例如 150"
               />
             </div>
+            <details class="advanced thermal-settings">
+              <summary>
+                CPU 体质与导热介质 <span aria-hidden="true">＋</span>
+              </summary>
+              <label for="measured-power">当前用途下实测持续功耗（可选）</label>
+              <div class="unit-input">
+                <input
+                  id="measured-power"
+                  name="measuredPower"
+                  type="number"
+                  step="any"
+                  min="5"
+                  max="600"
+                  placeholder="稳定负载下 CPU Package Power"
+                /><span>W</span>
+              </div>
+              <p class="field-note">
+                填软件监测的持续 CPU 封装功耗，不填插座整机功耗、瞬时峰值或
+                VID。更换 CPU、用途或运行工况时需重新测量。
+              </p>
+              <div id="amd-temperature-field" hidden>
+                <label for="package-temp">相同负载下的 AMD CPU 温度（可选）</label>
+                <div class="unit-input">
+                  <input id="package-temp" name="packageTemp" type="number" step="any" min="0" max="120" placeholder="稳定负载下的 CPU Tctl/Tdie" disabled /><span>°C</span>
+                </div>
+              </div>
+              <div id="intel-retention-field" hidden>
+                <label for="intel-retention">Intel 顶盖压紧扣具 / 防弯状态（可选）</label>
+                <select id="intel-retention" name="intelRetention" disabled>
+                  <option value="unknown">未确认 / 按原厂 ILM 保守评估</option>
+                  <option value="stock-ilm">原厂主板 ILM 扣具</option>
+                  <option value="contact-frame">已安装防弯固定框（Contact Frame）</option>
+                  <option value="rl-ilm">主板原厂减压扣具（RL-ILM，仅 LGA1851）</option>
+                </select>
+                <p class="field-note">
+                  LGA1700 长方形顶盖在原厂 ILM 压紧下易出现中部凹陷，影响平底底座接触；更换防弯框或使用 LGA1851 RL-ILM 可减轻弯曲。
+                </p>
+              </div>
+              <label for="silicon">CPU 体质（自行评估）</label>
+              <select id="silicon" name="silicon">
+                <option value="unknown">未评估 / 不确定</option>
+                <option value="efficient">同频所需电压较低（自行验证）</option>
+                <option value="typical">同频所需电压居中（自行验证）</option>
+                <option value="hot">同频所需电压较高（自行验证）</option>
+              </select>
+              <p class="field-note">
+                仅比较同频、同负载与同稳定性标准；SP
+                分数不能跨主板直接换算温度。不确定就保持未评估。
+              </p>
+              <label for="thermal-interface">CPU 与散热器之间的导热介质</label>
+              <select id="thermal-interface" name="thermalInterface">
+                <option value="unknown">未确认</option>
+                <option value="paste">常规导热硅脂</option>
+                <option value="phase">相变导热材料</option>
+                <option value="liquid">液态金属</option>
+                <option value="sheet">石墨 / 固态导热片</option>
+                <option value="degraded">旧介质 / 接触状态存疑</option>
+                <option value="missing">尚未安装导热介质</option>
+              </select>
+              <p class="field-note">
+                指顶盖与散热器底座之间的介质；开盖、裸晶、直触水冷等改装不在当前安装数据库覆盖范围。
+              </p>
+            </details>
             <label for="preference">选购侧重</label
             ><select id="preference" name="preference">
               <option value="balanced">均衡之选</option>
@@ -204,109 +465,262 @@
                 id="budget"
                 name="budget"
                 type="number"
+                step="any"
                 min="1"
                 max="20000"
                 placeholder="输入你的预算"
               /><span>元</span>
             </div>
-            <p class="field-note">
-              未采集实时售价；可在产品卡片填写报价后筛选。
-            </p>
+            <div class="preset-group" aria-label="预算快捷预设">
+              <div class="preset-pills">
+                <button
+                  type="button"
+                  data-preset-target="budget"
+                  data-preset-value="150"
+                >
+                  ¥150
+                </button>
+                <button
+                  type="button"
+                  data-preset-target="budget"
+                  data-preset-value="250"
+                >
+                  ¥250
+                </button>
+                <button
+                  type="button"
+                  data-preset-target="budget"
+                  data-preset-value="500"
+                >
+                  ¥500
+                </button>
+                <button
+                  type="button"
+                  data-preset-target="budget"
+                  data-preset-value=""
+                >
+                  不限
+                </button>
+              </div>
+            </div>
+            <label class="checkbox-label" for="use-ref-price">
+              <input type="checkbox" id="use-ref-price" checked />
+              未填到手价时，参考估价参与预算判断与推荐排序
+            </label>
             <button class="primary-button" type="submit">
-              查看适合我的散热器 <span aria-hidden="true">→</span>
+              查看推荐结果 <span aria-hidden="true">→</span>
             </button>
-            <p class="privacy-note">配置仅保存在当前浏览器</p>
+            <p class="privacy-note">配置与报价仅保存在当前浏览器</p>
           </form>
         </aside>
-        <div class="results-panel">
-          <div class="results-top">
-            <div>
-              <p class="eyebrow">YOUR COOLING PICKS</p>
-              <h2>为你的配置，找到合适之选<span class="result-dot">.</span></h2>
+        <div class="results-panel" id="results" tabindex="-1">
+          <div class="results-top" data-ambient-light>
+            <div class="results-heading">
+              <h2>推荐散热方案</h2>
+              <div class="config-summary" id="config-summary"></div>
             </div>
             <button class="outline-button" id="share" type="button">
               ↗ 分享配置
             </button>
           </div>
-          <div class="config-summary" id="config-summary"></div>
-          <section class="check-panel" aria-labelledby="check-heading">
-            <div class="check-title">
-              <div>
-                <span class="check-symbol">⌁</span>
-                <h3 id="check-heading">兼容性预检查</h3>
+          <section class="diagnostic-bar" aria-label="选型诊断与核对状态">
+            <p class="thermal-alert" id="thermal-alert" hidden></p>
+            <div class="next-steps-row" id="next-steps-row">
+              <span id="next-count"></span>
+              <div id="next-items" class="next-chips"></div>
+            </div>
+            <details class="diagnostic-details">
+              <summary>
+                <span>兼容性与功耗详情</span>
+                <span class="badge neutral" id="check-status">等待检查</span>
+              </summary>
+              <div class="diagnostic-details-body">
+                <div class="diagnostic-summary">
+                  <div class="result-metrics" aria-label="当前筛选统计">
+                    <div>
+                      <span>可考察</span><strong id="metric-candidates">—</strong>
+                    </div>
+                    <div class="metric-ready-cell">
+                      <span>尺寸匹配</span><strong id="metric-ready">—</strong>
+                    </div>
+                    <div>
+                      <span>待核对</span><strong id="metric-pending">—</strong>
+                    </div>
+                    <div>
+                      <span>安装冲突</span><strong id="metric-blocked">—</strong>
+                    </div>
+                  </div>
+                  <div class="thermal-pill">
+                    <span id="thermal-mode"></span>
+                    <strong id="thermal-power"></strong>
+                  </div>
+                </div>
+                <section class="check-panel" aria-labelledby="check-heading">
+                  <div class="check-title">
+                    <div>
+                      <h3 id="check-heading">兼容性预检查</h3>
+                    </div>
+                  </div>
+                  <div
+                    id="prechecks"
+                    class="prechecks"
+                    aria-live="polite"
+                  ></div>
+                  <p class="check-footnote">
+                    插槽与尺寸匹配后，仍请核对主板 VRM / M.2 装甲与机箱公差。
+                  </p>
+                </section>
+                <section
+                  class="thermal-context"
+                  aria-label="CPU 工况与传热条件"
+                >
+                  <p class="field-note" id="thermal-material"></p>
+                  <ul id="thermal-notes"></ul>
+                  <div id="thermal-sources"></div>
+                </section>
               </div>
-              <span class="badge neutral" id="check-status">等待检查</span>
-            </div>
-            <div id="prechecks" class="prechecks" aria-live="polite"></div>
-            <p class="check-footnote">
-              插槽匹配只是第一步。具体主板安装干涉，请核对品牌兼容性列表与说明书。
-            </p>
+            </details>
           </section>
-          <div class="filter-bar">
-            <div class="tabs" role="group" aria-label="散热器类型">
-              <button
-                class="active"
-                data-filter="all"
-                type="button"
-                aria-pressed="true"
-              >
-                全部方案</button
-              ><button data-filter="air" type="button" aria-pressed="false">
-                风冷</button
-              ><button data-filter="aio" type="button" aria-pressed="false">
-                一体式水冷
-              </button>
+          <p id="input-errors" class="input-errors" role="alert" hidden></p>
+          <div class="catalog-toolbar">
+            <div class="toolbar-row">
+              <div class="toolbar-left">
+                <div class="tabs" role="group" aria-label="散热器类型">
+                  <button
+                    class="active"
+                    data-filter="all"
+                    type="button"
+                    aria-pressed="true"
+                  >
+                    全部方案</button
+                  ><button data-filter="air" type="button" aria-pressed="false">
+                    风冷</button
+                  ><button data-filter="aio" type="button" aria-pressed="false">
+                    一体式水冷
+                  </button>
+                </div>
+              </div>
+              <div class="toolbar-controls">
+                <label class="sr-only" for="cooler-search"
+                  >搜索散热器型号</label
+                >
+                <input
+                  id="cooler-search"
+                  type="search"
+                  maxlength="100"
+                  placeholder="搜散热器，如 PS120、AXP90、LF3…"
+                />
+              </div>
             </div>
-            <span id="result-count"></span>
+            <div class="catalog-actions">
+              <span id="result-count" role="status" aria-live="polite" aria-atomic="true"></span>
+              <details class="catalog-options">
+                <summary>筛选与排序</summary>
+                <div class="catalog-options-body">
+                  <div>
+                    <label for="result-sort">排列方式</label>
+                    <select id="result-sort">
+                      <option value="recommended">推荐考察顺序</option>
+                      <option value="price">到手/参考价从低到高</option>
+                      <option value="ref-price">参考均价从低到高</option>
+                      <option value="height">风冷高度从低到高</option>
+                    </select>
+                  </div>
+                  <div>
+                    <p class="field-note">卡片视图</p>
+                    <div class="layout-switch" role="group" aria-label="卡片视图">
+                      <button
+                        type="button"
+                        class="active"
+                        data-layout="grid"
+                        aria-pressed="true"
+                        title="双列紧凑视图"
+                      >
+                        双列
+                      </button>
+                      <button
+                        type="button"
+                        data-layout="list"
+                        aria-pressed="false"
+                        title="单列详情视图"
+                      >
+                        列表
+                      </button>
+                    </div>
+                  </div>
+                  <label class="conflict-toggle">
+                    <input type="checkbox" id="show-blocked" />显示冲突方案
+                    <span id="blocked-count">0</span>
+                  </label>
+                  <button type="button" class="text-button" id="clear-filters">清除筛选</button>
+                  <p class="field-note" id="filter-summary"></p>
+                </div>
+              </details>
+            </div>
           </div>
-          <div class="recommendation-note" id="recommendation-note"></div>
-          <div id="cards" class="cards" aria-live="polite"></div>
-          <section class="why-panel">
-            <span class="why-icon">◎</span>
-            <div>
-              <h3>合适，比一味堆规格更重要。</h3>
-              <p>
-                先确认装得下，再考虑持续负载、噪声和预算。推荐采用公开规格与选型规则，不以厂商宣传解热功耗预测温度。
-              </p>
-              <button class="text-button" type="button" id="read-method">
-                了解推荐方法 →
-              </button>
+          <div class="recommendation-bar">
+            <div class="recommendation-note" id="recommendation-note"></div>
+            <p class="thermal-boundary" id="amd-thermal-summary" aria-live="polite" hidden></p>
+            <p class="thermal-boundary" id="intel-thermal-summary" aria-live="polite" hidden></p>
+            <div class="result-reference-links">
+              <a href="#benchmark-disclosure" class="text-button">横评实测</a>
+              <button class="text-button" type="button" id="read-method">推荐依据</button>
             </div>
-          </section>
-        </div>
-      </section>
-      <section class="principles">
-        <div>
-          <span>01 / FIT FIRST</span>
-          <h3>装得下，才谈性能</h3>
-          <p>把机箱、内存和主板一起考虑。</p>
-        </div>
-        <div>
-          <span>02 / REASONS INCLUDED</span>
-          <h3>每个建议都有理由</h3>
-          <p>明确区分参数事实与选型判断。</p>
-        </div>
-        <div>
-          <span>03 / ROOM TO GROW</span>
-          <h3>给下一次升级留余地</h3>
-          <p>从 Intel 开始，逐步扩展平台与型号。</p>
+          </div>
+          <div id="cards" class="cards grid-view"></div>
+          <details class="benchmark-disclosure" id="benchmark-disclosure">
+            <summary>
+              <span>同条件横评实测</span
+              ><small id="benchmark-summary">查看原始条件与温度读数</small
+              ><span aria-hidden="true">＋</span>
+            </summary>
+            <section
+              class="benchmark-panel"
+              aria-labelledby="benchmark-heading"
+            >
+              <div class="benchmark-heading">
+                <h3 id="benchmark-heading">风冷 / 水冷横评实测</h3>
+                <a href="reviews.html#verified-tests">全部实测与冲突资料 ↗</a>
+              </div>
+              <label for="benchmark-select" class="field-note"
+                >按原始测试条件查看，温差与绝对温度分开比较</label
+              >
+              <select id="benchmark-select"></select>
+              <div id="benchmark-data"></div>
+              <div class="benchmark-apply">
+                <p id="benchmark-match"></p>
+                <button
+                  class="outline-button"
+                  type="button"
+                  id="apply-benchmark"
+                >
+                  使用此测试 CPU / 功耗查看建议
+                </button>
+              </div>
+            </section>
+          </details>
         </div>
       </section>
     </main>
-    <footer>
-      <a class="brand" href="./"
+    <footer data-ambient-light>
+      <a class="brand" href="index.html"
         ><img
-          src="assets/logo.svg"
+          src="assets/logo-gold.svg"
           width="24"
           height="24"
           alt=""
         />CoolerGuide</a
-      ><span>让散热器选购，更有依据。</span
-      ><span>Intel 首版 · 规格核对于 2026.11.14</span>
+      >
+      <a id="offline-download" href="dist/散热器选择指南.html" download
+        >下载单文件离线版</a
+      >
     </footer>
     <div id="compare-tray" class="compare-tray" hidden>
-      <span id="compare-count"></span
-      ><button class="primary-button" id="compare-open" type="button">
+      <div class="compare-selection">
+        <span id="compare-count"></span>
+        <div id="compare-items" class="compare-items"></div>
+      </div>
+      <button class="primary-button" id="compare-open" type="button">
         查看对比 →</button
       ><button id="compare-clear" class="text-button" type="button">
         清空

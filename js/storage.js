@@ -182,6 +182,48 @@ export function syncConfigForCpuChange(
   return { config: normalize(next, catalog), clearedBoard, adjustedCaseHeight };
 }
 
+export function applyCasePreset(prevConfig, caseId, catalog) {
+  const item = catalog.cases?.find((c) => c.id === caseId);
+  if (!item) {
+    return {
+      config: normalize({ ...prevConfig, casePreset: "" }, catalog),
+      resetRadiatorFit: false,
+    };
+  }
+  const cpu = catalog.cpus?.find((c) => c.id === prevConfig.cpu);
+  const caseHeight =
+    ["AM4", "AM5"].includes(cpu?.socket) && item.amdMaxAirHeight != null
+      ? item.amdMaxAirHeight
+      : item.maxAirHeight;
+  const radiatorSize =
+    item.radiatorSize !== undefined && item.radiatorSize !== null
+      ? item.radiatorSize
+      : null;
+  const radiatorMount = item.radiatorMount || "";
+  const radiatorSpace = item.radiatorSpace != null ? item.radiatorSpace : null;
+  const changed =
+    prevConfig.casePreset !== item.id ||
+    prevConfig.radiatorSize !== radiatorSize ||
+    prevConfig.radiatorMount !== radiatorMount ||
+    prevConfig.radiatorSpace !== radiatorSpace;
+  const resetRadiatorFit = Boolean(prevConfig.radiatorFit && changed);
+  return {
+    config: normalize(
+      {
+        ...prevConfig,
+        casePreset: item.id,
+        caseHeight,
+        radiatorSize,
+        radiatorMount,
+        radiatorSpace,
+        radiatorFit: resetRadiatorFit ? false : prevConfig.radiatorFit,
+      },
+      catalog,
+    ),
+    resetRadiatorFit,
+  };
+}
+
 export function load() {
   try {
     return JSON.parse(localStorage.getItem(key)) || {};

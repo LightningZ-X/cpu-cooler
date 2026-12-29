@@ -1,5 +1,7 @@
 import { stackThickness } from "./benchmarks.js";
 
+const roundMm = (value) => Number(Number(value).toFixed(2));
+
 export function resolveBoard(config, catalog) {
   const direct = catalog.boards.find((board) => board.id === config.board);
   if (direct) return direct;
@@ -88,8 +90,8 @@ export function evaluate(cooler, config, catalog) {
       );
     else if (config.ramHeight > cooler.ramClearance) {
       if (cooler.ramLift) {
-        const lift = config.ramHeight - cooler.ramClearance;
-        height += lift;
+        const lift = roundMm(config.ramHeight - cooler.ramClearance);
+        height = roundMm(height + lift);
         add(
           "conditional",
           "内存净空",
@@ -126,7 +128,7 @@ export function evaluate(cooler, config, catalog) {
       (cooler.ramOverhang !== false &&
         (!config.ramHeight || cooler.ramClearance == null))
     ) {
-      const margin = Number((config.caseHeight - height).toFixed(1));
+      const margin = roundMm(config.caseHeight - height);
       const tallRamWarning =
         !pair?.recheckRam &&
         cooler.ramClearance == null &&
@@ -140,19 +142,21 @@ export function evaluate(cooler, config, catalog) {
           ? `标称 ${height} mm 可容纳（余量 ${margin} mm）；当前内存 ${config.ramHeight} mm 偏高，双塔前风扇若需上移避让易超出侧板限高，请核对鳍片切角或改置风扇`
           : `标称 ${height} mm 可容纳；内存与风扇调整未确认，实际总高待核对`,
       );
+    } else {
+      const margin = roundMm(config.caseHeight - height);
+      if (margin < 3)
+        add(
+          "conditional",
+          "机箱限高",
+          `仅余 ${margin} mm，请实测并核对制造公差`,
+        );
+      else
+        add(
+          "pass",
+          "机箱限高",
+          `${height} mm ≤ ${config.caseHeight} mm，余量 ${margin} mm`,
+        );
     }
-    else if (config.caseHeight - height < 3)
-      add(
-        "conditional",
-        "机箱限高",
-        `仅余 ${config.caseHeight - height} mm，请实测并核对制造公差`,
-      );
-    else
-      add(
-        "pass",
-        "机箱限高",
-        `${height} mm ≤ ${config.caseHeight} mm，余量 ${config.caseHeight - height} mm`,
-      );
   } else {
     if (config.radiatorSize === null)
       add("unknown", "冷排安装位", "请选择实际安装位置支持的冷排规格");
@@ -188,7 +192,7 @@ export function evaluate(cooler, config, catalog) {
         "冷排总厚度",
         `需要 ${total} mm，可用空间仅 ${config.radiatorSpace} mm`,
       );
-    else if (config.radiatorSpace - total < 3)
+    else if (roundMm(config.radiatorSpace - total) < 3)
       add(
         "conditional",
         "冷排总厚度",
@@ -255,7 +259,7 @@ export function evaluate(cooler, config, catalog) {
         boardPairState !== "conditional" &&
         height !== null &&
         config.caseHeight &&
-        config.caseHeight - height >= 3 &&
+        roundMm(config.caseHeight - height) >= 3 &&
         cooler.ramClearance == null &&
         cooler.ramOverhang !== false
       ) {
@@ -299,16 +303,14 @@ export function evaluate(cooler, config, catalog) {
   let spaceMargin = null;
   if (cooler.type === "air") {
     if (height !== null && config.caseHeight) {
-      spaceMargin = Number((config.caseHeight - height).toFixed(1));
+      spaceMargin = roundMm(config.caseHeight - height);
     }
   } else if (
     config.radiatorSpace &&
     config.radiatorFit &&
     radMountState === "conditional"
   ) {
-    spaceMargin = Number(
-      (config.radiatorSpace - stackThickness(cooler)).toFixed(1),
-    );
+    spaceMargin = roundMm(config.radiatorSpace - stackThickness(cooler));
   }
 
   return {

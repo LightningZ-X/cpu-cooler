@@ -76,6 +76,16 @@ function benchmarkResult(coolerId, config, catalog) {
     : null;
 }
 
+function benchmarkFilterFor(group, catalog, currentFilter = "all") {
+  if (!group || currentFilter === "all") return currentFilter;
+  const types = new Set(
+    group.results
+      .map((row) => catalog.coolers?.find((c) => c.id === row.coolerId)?.type)
+      .filter(Boolean),
+  );
+  return types.size === 1 && types.has(currentFilter) ? currentFilter : "all";
+}
+
 const stackThickness = (cooler) =>
   cooler.assemblyThickness ?? cooler.radiatorThickness + cooler.fanThickness;
 const metricLabel = (group) =>
@@ -129,7 +139,7 @@ function benchmarkTable(group) {
   return `<p class="benchmark-context">${escape(group.author)} · ${escape(group.cpu)} · ${group.powerW}W · ${group.fanMode === "full" ? "原装风扇全速" : `${group.noiseDbA} dB(A) 同噪`} · ${group.ambientC === null ? "室温未记录" : `室温 ${group.ambientC}℃`}</p><p class="benchmark-conditions">${escape(group.conditions)}</p><div class="table-scroll"><table class="benchmark-table"><thead><tr><th>实测型号 / 版本</th><th>${metricLabel(group)} ↓</th><th>风扇转速</th></tr></thead><tbody>${rows.map((row) => `<tr><td>${escape(row.name)}${row.coolerId ? "" : "<small>安装规格尚未入库</small>"}</td><td><b>${row.value}℃</b></td><td>${row.rpm === null ? "未录入" : row.rpm + " RPM"}</td></tr>`).join("")}</tbody></table></div><p class="benchmark-limit">${escape(group.limitations)}</p><a class="source-link" href="${sourceHref(group.sourceUrl)}" target="_blank" rel="noopener noreferrer">${escape(group.sourceLabel)} ↗</a>`;
 }
 
-return {matchingBenchmark,relatedBenchmarks,benchmarkResult,stackThickness,metricLabel,benchmarkOptions,benchmarkApplyHref,benchmarkTable};
+return {matchingBenchmark,relatedBenchmarks,benchmarkResult,benchmarkFilterFor,stackThickness,metricLabel,benchmarkOptions,benchmarkApplyHref,benchmarkTable};
 })();
 modules["js/data-loader.js"] = (()=>{
 /** Bundled data works on file://; fetch remains available for module previews. */
@@ -521,7 +531,7 @@ document.addEventListener(
   "pointermove",
   (event) => {
     if (
-      motionPreference === "reduce" ||
+      reduced.matches ||
       root.dataset.lightEffects === "off" ||
       !["mouse", "pen"].includes(event.pointerType)
     ) {
@@ -535,7 +545,7 @@ document.addEventListener(
       const ev = lastPointerEvent;
       if (
         !ev ||
-        motionPreference === "reduce" ||
+        reduced.matches ||
         root.dataset.lightEffects === "off"
       )
         return;

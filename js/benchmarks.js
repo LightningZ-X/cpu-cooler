@@ -48,6 +48,16 @@ export function benchmarkResult(coolerId, config, catalog) {
     : null;
 }
 
+export function benchmarkFilterFor(group, catalog, currentFilter = "all") {
+  if (!group || currentFilter === "all") return currentFilter;
+  const types = new Set(
+    group.results
+      .map((row) => catalog.coolers?.find((c) => c.id === row.coolerId)?.type)
+      .filter(Boolean),
+  );
+  return types.size === 1 && types.has(currentFilter) ? currentFilter : "all";
+}
+
 export const stackThickness = (cooler) =>
   cooler.assemblyThickness ?? cooler.radiatorThickness + cooler.fanThickness;
 export const metricLabel = (group) =>

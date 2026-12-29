@@ -3,7 +3,7 @@
   "version": "1.12.0",
   "private": true,
   "type": "module",
-  "description": "Intel and AMD AM5 desktop CPU cooler compatibility and selection guide",
+  "description": "Intel (LGA1700/LGA1851) and AMD (AM4/AM5) desktop CPU cooler compatibility and selection guide",
   "scripts": {
     "build": "node tools/build.mjs",
     "start": "node tools/serve.mjs",

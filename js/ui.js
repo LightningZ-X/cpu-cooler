@@ -335,7 +335,7 @@ document.addEventListener(
   "pointermove",
   (event) => {
     if (
-      motionPreference === "reduce" ||
+      reduced.matches ||
       root.dataset.lightEffects === "off" ||
       !["mouse", "pen"].includes(event.pointerType)
     ) {
@@ -349,7 +349,7 @@ document.addEventListener(
       const ev = lastPointerEvent;
       if (
         !ev ||
-        motionPreference === "reduce" ||
+        reduced.matches ||
         root.dataset.lightEffects === "off"
       )
         return;

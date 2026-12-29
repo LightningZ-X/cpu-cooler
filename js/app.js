@@ -27,6 +27,7 @@ import {
   benchmarkOptions,
   matchingBenchmark,
   relatedBenchmarks,
+  benchmarkFilterFor,
   stackThickness,
   metricLabel,
 } from "./benchmarks.js";
@@ -35,6 +36,7 @@ import {
   defaults,
   normalize,
   syncConfigForCpuChange,
+  applyCasePreset,
   load,
   save,
 } from "./storage.js";
@@ -88,6 +90,13 @@ function dialog(title, body) {
 }
 
 function persist() {
+  if (location.hash.startsWith("#config="))
+    replaceLocation(
+      location.pathname +
+        location.search +
+        "#config=" +
+        encodeURIComponent(JSON.stringify(config)),
+    );
   return save({ config, prices });
 }
 
@@ -112,13 +121,6 @@ function readForm() {
   raw.headers = $("#headers").checked;
   raw.benchmarkId = config.benchmarkId;
   config = normalize(raw, catalog);
-  if (location.hash.startsWith("#config="))
-    replaceLocation(
-      location.pathname +
-        location.search +
-        "#config=" +
-        encodeURIComponent(JSON.stringify(config)),
-    );
   return true;
 }
 
@@ -174,6 +176,14 @@ function syncLayoutButtons() {
     cardsEl.classList.toggle("grid-view", layout === "grid");
     cardsEl.classList.toggle("list-view", layout === "list");
   }
+}
+
+function syncFilterButtons() {
+  document.querySelectorAll("[data-filter]").forEach((button) => {
+    const active = button.dataset.filter === filter;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
 }
 
 function updateSearchOptions() {
@@ -327,16 +337,32 @@ const caseHeightForCpu = (caseItem, cpu) =>
     ? caseItem.amdMaxAirHeight
     : caseItem?.maxAirHeight;
 
-function syncPresetSelectorsAfterNumberInput(targetId) {
-  if (targetId === "case-height" && $("#case-preset-model")?.value) {
+function syncPresetSelectorsAfterFieldChange(targetId) {
+  if (
+    ["case-height", "radiator-size", "radiator-mount", "radiator-space"].includes(
+      targetId,
+    ) &&
+    $("#case-preset-model")?.value
+  ) {
     const caseItem = catalog.cases?.find(
       (c) => c.id === $("#case-preset-model").value,
     );
     const cpu = catalog.cpus.find((c) => c.id === $("#cpu").value);
-    if (
+    const mismatch =
       !caseItem ||
-      Number($("#case-height").value) !== Number(caseHeightForCpu(caseItem, cpu))
-    ) {
+      (targetId === "case-height" &&
+        Number($("#case-height").value) !==
+          Number(caseHeightForCpu(caseItem, cpu))) ||
+      (targetId === "radiator-size" &&
+        caseItem.radiatorSize != null &&
+        String($("#radiator-size").value) !== String(caseItem.radiatorSize)) ||
+      (targetId === "radiator-mount" &&
+        Boolean(caseItem.radiatorMount) &&
+        $("#radiator-mount").value !== caseItem.radiatorMount) ||
+      (targetId === "radiator-space" &&
+        caseItem.radiatorSpace != null &&
+        Number($("#radiator-space").value) !== Number(caseItem.radiatorSpace));
+    if (mismatch) {
       $("#case-preset-model").value = "";
     }
   }
@@ -351,6 +377,14 @@ function syncPresetSelectorsAfterNumberInput(targetId) {
       $("#ram-preset-model").value = "";
     }
   }
+}
+
+function resetRadiatorFitIfChecked() {
+  const fit = $("#radiator-fit");
+  if (!fit?.checked) return false;
+  fit.checked = false;
+  toast("冷排安装条件已变化，请重新核对冷排周边空间");
+  return true;
 }
 
 function resetMeasuredContext(cpuChanged = false) {
@@ -414,13 +448,26 @@ function applyBenchmarkGroup(group) {
   };
   if (clearedBoard) $("#board-search").value = "";
   if (adjustedCaseHeight != null) $("#case-height").value = adjustedCaseHeight;
+  const nextFilter = benchmarkFilterFor(group, catalog, filter);
+  const viewReset =
+    nextFilter !== filter ||
+    $("#result-sort").value !== "recommended" ||
+    Boolean($("#cooler-search").value.trim());
+  if (nextFilter !== filter) {
+    filter = nextFilter;
+    syncFilterButtons();
+  }
+  $("#result-sort").value = "recommended";
+  $("#cooler-search").value = "";
   fillForm();
   persist();
   render();
   toast(
     clearedBoard
       ? `已载入 ${group.author} 测试条件，并自动清空不匹配主板`
-      : "已应用测试 CPU 与功耗，请继续核对你的主板和安装空间",
+      : viewReset
+        ? `已载入 ${group.author} 测试条件并切回同条件实测推荐排序`
+        : "已应用测试 CPU 与功耗，请继续核对你的主板和安装空间",
   );
 }
 
@@ -498,12 +545,6 @@ function render() {
     )
     .join("");
   const failed = checks.some((c) => c.state === "fail");
-  const eligible = results.filter(
-    (c) =>
-      c.status !== "blocked" &&
-      !c.overBudget &&
-      (!useRefPrice || !c.overRefBudget),
-  );
   const view = resultView(results, {
     type: filter,
     query: $("#cooler-search").value,
@@ -573,7 +614,7 @@ function render() {
   $("#metric-blocked").textContent = view.blocked.length;
   $("#blocked-count").textContent = view.blocked.length;
   $("#answer-value").textContent =
-    `${eligible.length} 款候选 · ${view.ready.length} 款尺寸匹配`;
+    `${view.eligible.length} 款候选 · ${view.ready.length} 款尺寸匹配`;
   $("#result-count").textContent =
     `${view.eligible.length} 款候选 · ${catalog.coolers.length} 款已收录${view.nominalReady.length ? ` · 另有 ${view.nominalReady.length} 款标称高度可容（净空待核）` : ""}`;
   $("#cards").innerHTML = visible.length
@@ -1025,13 +1066,7 @@ async function init() {
     $("#result-sort").value = view.sort;
     $("#show-blocked").checked = view.showBlocked;
   }
-  document.querySelectorAll("[data-filter]").forEach((button) => {
-    button.classList.toggle("active", button.dataset.filter === filter);
-    button.setAttribute(
-      "aria-pressed",
-      String(button.dataset.filter === filter),
-    );
-  });
+  syncFilterButtons();
   render();
 
   $("#next-items").addEventListener("click", (event) => {
@@ -1057,7 +1092,7 @@ async function init() {
       const input = document.getElementById(button.dataset.presetTarget);
       if (!input) return;
       input.value = button.dataset.presetValue;
-      syncPresetSelectorsAfterNumberInput(button.dataset.presetTarget);
+      syncPresetSelectorsAfterFieldChange(button.dataset.presetTarget);
       if (!readForm()) return;
       persist();
       render();
@@ -1105,13 +1140,7 @@ async function init() {
     $("#cooler-search").value = "";
     $("#result-sort").value = "recommended";
     $("#show-blocked").checked = false;
-    document.querySelectorAll("[data-filter]").forEach((button) => {
-      button.classList.toggle("active", button.dataset.filter === "all");
-      button.setAttribute(
-        "aria-pressed",
-        String(button.dataset.filter === "all"),
-      );
-    });
+    syncFilterButtons();
     render();
   });
   document.querySelectorAll("[data-mode]").forEach((button) =>
@@ -1168,20 +1197,23 @@ async function init() {
       return;
     }
     if (event.target.id === "case-preset-model") {
-      const item = catalog.cases?.find((c) => c.id === event.target.value);
-      if (item) {
-        const cpu = catalog.cpus.find((c) => c.id === $("#cpu").value);
-        $("#case-height").value = caseHeightForCpu(item, cpu) ?? "";
-        if (item.radiatorSize !== null && item.radiatorSize !== undefined)
-          $("#radiator-size").value = String(item.radiatorSize);
-        if ($("#radiator-mount"))
-          $("#radiator-mount").value = item.radiatorMount || "";
-        $("#radiator-space").value =
-          item.radiatorSpace != null ? String(item.radiatorSpace) : "";
-      }
+      const { config: nextConfig, resetRadiatorFit } = applyCasePreset(
+        config,
+        event.target.value,
+        catalog,
+      );
+      config = nextConfig;
+      fillForm();
+      persist();
+      render();
+      if (resetRadiatorFit) toast("已切换机箱预设，请重新核对冷排周边空间");
+      return;
     } else if (event.target.id === "ram-preset-model") {
       const item = catalog.memories?.find((m) => m.id === event.target.value);
       if (item) $("#ram-height").value = String(item.height);
+    } else if (["radiatorSize", "radiatorMount"].includes(event.target.name)) {
+      syncPresetSelectorsAfterFieldChange(event.target.id);
+      resetRadiatorFitIfChecked();
     } else if (["usage", "power", "powerLimit"].includes(event.target.name))
       resetMeasuredContext(false);
     else if (event.target.name === "board") $("#package-temp").value = "";
@@ -1239,11 +1271,8 @@ async function init() {
     replaceLocation(location.pathname + location.search);
     fillForm();
     persist();
+    syncFilterButtons();
     render();
-    for (const b of document.querySelectorAll("[data-filter]")) {
-      b.classList.toggle("active", b.dataset.filter === "all");
-      b.setAttribute("aria-pressed", String(b.dataset.filter === "all"));
-    }
     toast("已重置配置与报价");
   });
   $("#board-search").addEventListener("input", () => {
@@ -1253,7 +1282,8 @@ async function init() {
     if (event.target.id === "cpu-search" || event.target.id === "board-search")
       return;
     if (event.target.type === "number" || event.target.name === "boardName") {
-      syncPresetSelectorsAfterNumberInput(event.target.id);
+      syncPresetSelectorsAfterFieldChange(event.target.id);
+      if (event.target.id === "radiator-space") resetRadiatorFitIfChecked();
       validateForm();
       syncPresetPills();
       scheduleUpdate();
@@ -1271,10 +1301,7 @@ async function init() {
   document.querySelectorAll("[data-filter]").forEach((button) =>
     button.addEventListener("click", () => {
       filter = button.dataset.filter;
-      document.querySelectorAll("[data-filter]").forEach((b) => {
-        b.classList.toggle("active", b === button);
-        b.setAttribute("aria-pressed", String(b === button));
-      });
+      syncFilterButtons();
       render();
     }),
   );

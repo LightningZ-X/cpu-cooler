@@ -149,7 +149,7 @@ function applyTheme(theme) {
   }
   document
     .querySelector('meta[name="theme-color"]')
-    ?.setAttribute("content", theme === "dark" ? "#0c0d0f" : "#f4f2ec");
+    ?.setAttribute("content", theme === "dark" ? "#0b0c0e" : "#f5f5f7");
 }
 applyTheme(root.dataset.theme);
 themeButton?.addEventListener("click", () => {
